@@ -1,0 +1,239 @@
+/* Liquidity Crypto Gateway - Custom Checkout UI */
+
+.lp-crypto-wrapper {
+    /* These variables will be injected by JS from the Admin Settings */
+    --lp-bg: #ffffff;
+    --lp-primary: #000000;
+    --lp-secondary: #333333;
+    --lp-border: #e0e0e0;
+    --lp-success: #10b981;
+    --lp-error: #ef4444;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--lp-secondary);
+    background-color: var(--lp-bg);
+    border: 1px solid var(--lp-border);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.lp-crypto-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.lp-crypto-header h2 {
+    color: var(--lp-primary);
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.lp-crypto-header p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--lp-secondary);
+    opacity: 0.8;
+}
+
+/* Network Selector Tabs */
+.lp-network-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.lp-tab-btn {
+    background: transparent;
+    border: 2px solid var(--lp-border);
+    color: var(--lp-secondary);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.lp-tab-btn:hover {
+    border-color: var(--lp-primary);
+}
+
+.lp-tab-btn.active {
+    background: var(--lp-primary);
+    color: var(--lp-bg);
+    border-color: var(--lp-primary);
+}
+
+/* Payment Details Box */
+.lp-payment-details {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px dashed var(--lp-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.lp-qr-placeholder {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lp-qr-placeholder img {
+    max-width: 100%;
+}
+
+.lp-wallet-box {
+    margin-bottom: 15px;
+}
+
+.lp-wallet-label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--lp-secondary);
+    margin-bottom: 5px;
+}
+
+.lp-wallet-address {
+    font-family: monospace;
+    font-size: 16px;
+    color: var(--lp-primary);
+    background: #fff;
+    padding: 10px 15px;
+    border: 1px solid var(--lp-border);
+    border-radius: 6px;
+    word-break: break-all;
+    user-select: all;
+    margin: 0;
+    position: relative;
+}
+
+.lp-copy-btn {
+    margin-top: 8px;
+    background: transparent;
+    border: none;
+    color: var(--lp-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Verification Area */
+.lp-verify-section {
+    border-top: 1px solid var(--lp-border);
+    padding-top: 25px;
+}
+
+.lp-verify-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--lp-primary);
+}
+
+.lp-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.lp-tx-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--lp-border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--lp-primary);
+    outline: none;
+    transition: border 0.3s;
+}
+
+.lp-tx-input:focus {
+    border-color: var(--lp-primary);
+}
+
+.lp-btn-verify {
+    background: var(--lp-primary);
+    color: var(--lp-bg);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+}
+
+.lp-btn-verify:hover {
+    opacity: 0.9;
+}
+
+.lp-btn-verify:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Alerts */
+.lp-alert {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+}
+
+.lp-alert.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--lp-error);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    display: block;
+}
+
+.lp-alert.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--lp-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: block;
+}
+
+.lp-alert.info {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--lp-primary);
+    border: 1px solid var(--lp-border);
+    display: block;
+}
+
+/* Spinner */
+.lp-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

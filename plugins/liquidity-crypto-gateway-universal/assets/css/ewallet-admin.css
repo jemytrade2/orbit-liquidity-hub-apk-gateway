@@ -1,0 +1,299 @@
+/* ============================================================
+   LP E-Wallet Admin Settings - Admin CSS
+   ============================================================ */
+
+.lp-ewallet-wrap {
+    max-width: 1100px;
+}
+
+.lp-ewallet-wrap > h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Method Card */
+.lp-method-row {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.lp-method-row:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.lp-method-row.collapsed .lp-method-body {
+    display: none;
+}
+
+/* Method Header */
+.lp-method-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.lp-method-handle {
+    cursor: grab;
+    color: #999;
+    font-size: 18px;
+}
+
+.lp-method-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.lp-method-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    color: #1e2530;
+}
+
+.lp-method-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Toggle Switch */
+.lp-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.lp-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.lp-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+.lp-toggle-slider:before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.lp-toggle-switch input:checked + .lp-toggle-slider {
+    background-color: #0073aa;
+}
+
+.lp-toggle-switch input:checked + .lp-toggle-slider:before {
+    transform: translateX(20px);
+}
+
+/* Collapse Button */
+.lp-collapse-btn,
+.lp-remove-method {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.lp-collapse-btn .dashicons,
+.lp-remove-method .dashicons {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+    transition: transform 0.2s;
+}
+
+.lp-method-row.collapsed .lp-collapse-btn .dashicons {
+    transform: rotate(-90deg);
+}
+
+/* Method Body */
+.lp-method-body {
+    padding: 20px;
+}
+
+/* Grid Layout */
+.lp-method-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+}
+
+.lp-method-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Image Uploader */
+.lp-image-uploader {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lp-image-preview {
+    width: 100%;
+    height: 120px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.lp-image-preview:hover {
+    border-color: #0073aa;
+}
+
+.lp-image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lp-image-preview .dashicons {
+    font-size: 36px;
+    height: 36px;
+    width: 36px;
+    color: #ccc;
+}
+
+.lp-image-preview p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #aaa;
+}
+
+.lp-image-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Field Groups */
+.lp-field-group {
+    margin-bottom: 14px;
+}
+
+.lp-field-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lp-field-group .required {
+    color: #c00;
+}
+
+.lp-field-group input[type="text"],
+.lp-field-group textarea,
+.lp-field-group select {
+    width: 100%;
+    border-radius: 6px;
+}
+
+/* Two-column field row */
+.lp-field-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 0;
+}
+
+/* Checkbox row */
+.lp-field-row-checkboxes {
+    display: flex;
+    gap: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 10px;
+}
+
+.lp-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.lp-checkbox-label input[type="checkbox"] {
+    width: auto;
+}
+
+/* Color field */
+.lp-color-field {
+    width: 60px !important;
+    height: 36px !important;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Action Bar */
+.lp-actions-bar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    margin-top: 20px;
+}
+
+.lp-actions-bar .button-hero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    padding: 10px 24px;
+}
+
+/* No methods placeholder */
+.lp-no-methods {
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    color: #888;
+}

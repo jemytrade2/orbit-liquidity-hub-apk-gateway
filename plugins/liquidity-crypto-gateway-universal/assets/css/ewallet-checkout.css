@@ -1,0 +1,497 @@
+/* ============================================================
+   LP E-Wallet Checkout UI - Frontend CSS
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+.lp-ewallet-wrapper {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 660px;
+    margin: 30px auto;
+    direction: ltr;
+}
+
+/* Progress Steps */
+.lp-steps-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.lp-steps-bar::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 0;
+}
+
+.lp-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    z-index: 1;
+}
+
+.lp-step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #9ca3af;
+    transition: all 0.3s;
+}
+
+.lp-step.active .lp-step-icon {
+    background: #1e3a8a;
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(30,58,138,0.15);
+}
+
+.lp-step.done .lp-step-icon {
+    background: #10b981;
+    color: #fff;
+}
+
+.lp-step-label {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 600;
+    text-align: center;
+}
+
+.lp-step.active .lp-step-label {
+    color: #1e3a8a;
+}
+
+/* Amount Banner */
+.lp-amount-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 12px;
+    padding: 20px 30px;
+    text-align: center;
+    color: white;
+    margin-bottom: 24px;
+}
+
+.lp-amount-banner p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.lp-amount-banner .lp-amount-value {
+    font-size: 36px;
+    font-weight: 900;
+    margin: 5px 0;
+    letter-spacing: -1px;
+}
+
+/* Section Card */
+.lp-section-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.lp-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lp-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #f3f4f6;
+}
+
+/* Method Cards Grid */
+.lp-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 12px;
+}
+
+.lp-method-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s;
+    position: relative;
+    background: #fafafa;
+    overflow: hidden;
+}
+
+.lp-method-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--method-color, #555);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+}
+
+.lp-method-card:hover {
+    border-color: var(--method-color, #555);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.lp-method-card:hover::before,
+.lp-method-card.selected::before {
+    transform: scaleX(1);
+}
+
+.lp-method-card.selected {
+    border-color: var(--method-color, #555);
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.lp-method-card.selected .lp-method-check {
+    display: flex;
+}
+
+.lp-method-check {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--method-color, #555);
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.lp-method-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    display: block;
+    border-radius: 8px;
+}
+
+.lp-method-img-placeholder {
+    width: 48px;
+    height: 48px;
+    background: var(--method-color, #555);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.lp-method-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.lp-method-name-ar {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 2px 0 0;
+    direction: rtl;
+}
+
+/* Payment Detail Box */
+.lp-payment-detail-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.lp-method-logo-big {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.lp-method-logo-big-placeholder {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 26px;
+}
+
+.lp-detail-account-label {
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 6px;
+}
+
+.lp-detail-account-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: #111827;
+    letter-spacing: 2px;
+    margin: 0 0 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.lp-detail-account-name {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0 0 12px;
+}
+
+.lp-copy-number-btn {
+    background: transparent;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #374151;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lp-copy-number-btn:hover {
+    border-color: #1e3a8a;
+    color: #1e3a8a;
+}
+
+.lp-copy-number-btn.copied {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.lp-extra-info-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #92400e;
+    text-align: left;
+    direction: ltr;
+}
+
+/* Form Section */
+.lp-form-group {
+    margin-bottom: 18px;
+}
+
+.lp-form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 7px;
+}
+
+.lp-form-group label span {
+    color: #ef4444;
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+.lp-form-group input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.lp-form-group input[type="text"]:focus {
+    border-color: #1e3a8a;
+}
+
+/* Screenshot uploader */
+.lp-screenshot-uploader {
+    border: 2px dashed #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    background: #fafafa;
+}
+
+.lp-screenshot-uploader:hover {
+    border-color: #1e3a8a;
+    background: #f0f4ff;
+}
+
+.lp-screenshot-uploader input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.lp-screenshot-uploader .lp-upload-icon {
+    font-size: 32px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.lp-screenshot-uploader p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.lp-screenshot-preview {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    margin-top: 12px;
+    border: 1px solid #e5e7eb;
+    display: none;
+}
+
+/* Submit Button */
+.lp-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.lp-submit-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.lp-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Alert Messages */
+.lp-checkout-alert {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+}
+
+.lp-checkout-alert.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    display: block;
+}
+
+.lp-checkout-alert.success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    display: block;
+}
+
+.lp-checkout-alert.info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    display: block;
+}
+
+/* Spinner */
+.lp-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: lp-spin 0.8s linear infinite;
+}
+
+@keyframes lp-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .lp-ewallet-wrapper {
+        margin: 10px;
+    }
+    .lp-methods-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .lp-amount-banner .lp-amount-value {
+        font-size: 28px;
+    }
+}

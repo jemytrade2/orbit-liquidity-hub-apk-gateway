@@ -1,0 +1,86 @@
+name: Build Orbit Liquidity Hub APK & Universal Gateway Plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-and-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Ensure Android 34 SDK & Licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/orbit_release.jks \
+            -storepass OrbitLiquidity2026! \
+            -keypass OrbitLiquidity2026! \
+            -alias orbitliquidity \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Orbit Software, OU=Engineering, O=Orbit Software, L=Cairo, C=EG"
+
+      - name: Build Signed Release APK
+        working-directory: android
+        env:
+          ORBIT_KEYSTORE_PATH: /tmp/orbit_release.jks
+          ORBIT_KEYSTORE_PASS: OrbitLiquidity2026!
+          ORBIT_KEY_ALIAS: orbitliquidity
+          ORBIT_KEY_PASS: OrbitLiquidity2026!
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Package Release APK & Universal WordPress Plugin ZIP
+        run: |
+          mkdir -p dist
+          APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          echo "Built APK: $APK_PATH"
+          cp "$APK_PATH" "dist/Orbit-Liquidity-Hub-v2.0.0.apk"
+          (cd plugins && zip -r ../dist/liquidity-crypto-gateway-universal-v6.5.0.zip liquidity-crypto-gateway-universal -x "*.git*")
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          ls -lh dist/
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-liquidity-hub-v2.0.0
+          path: dist/*
+
+      - name: Publish GitHub Release v2.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: Orbit Liquidity Hub v2.0.0 (Multi-Site APK + Universal Plugin v6.5.0)
+          generate_release_notes: true
+          body: |
+            ### Multi-Site Liquidity Hub v2.0.0 + Universal Gateway Plugin v6.5.0
+            - **Android APK (`Orbit-Liquidity-Hub-v2.0.0.apk`)**: Connects simultaneously to unlimited WooCommerce, MedCore, and Custom Webhook sites with SMS + Push Notification capture, Scannable QR Pairing, Cross-Site Claim Lock (`/ewallet/claim-lock`), Offline SQLite Retry Queue, and 5-minute Heartbeat.
+            - **Universal WordPress / WooCommerce Plugin (`liquidity-crypto-gateway-universal-v6.5.0.zip`)**: Works with WooCommerce AND headless WordPress, includes Pairing QR SVG, Multi-Device Heartbeat monitor, USDT TRC20/BEP20 verification, and Egyptian E-Wallets/InstaPay.
+            - Developed by **Orbit Software**: https://orbitsoftware.xyz
+          files: |
+            dist/Orbit-Liquidity-Hub-v2.0.0.apk
+            dist/liquidity-crypto-gateway-universal-v6.5.0.zip
+            dist/SHA256SUMS.txt

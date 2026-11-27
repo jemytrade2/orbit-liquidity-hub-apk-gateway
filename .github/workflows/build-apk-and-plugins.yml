@@ -21,13 +21,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Ensure Android 34 SDK & Licenses
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_SDK=$ANDROID_SDK"
+          SDK_MGR=$(find "$ANDROID_SDK/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
+          echo "SDK_MGR=$SDK_MGR"
+          yes | "$SDK_MGR" --licenses > /dev/null 2>&1 || true
+          "$SDK_MGR" "platforms;android-34" "build-tools;34.0.0"
+          echo "sdk.dir=$ANDROID_SDK" > android/local.properties
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
